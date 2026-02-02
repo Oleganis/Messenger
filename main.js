@@ -57,7 +57,14 @@ testMicBtn.onclick = async () => {
 createBtn.onclick = async () => {
   creatorMode = true;
   await ensureNotificationPermission();
-  peer = new Peer();
+  
+  // ИСПОЛЬЗУЕМ СТАБИЛЬНЫЕ НАСТРОЙКИ
+  peer = new Peer({
+    host: '0.peerjs.com',
+    port: 443,
+    secure: true,
+    pingInterval: 5000 // Помогает поддерживать соединение живым
+  });
 
   peer.on("open", (id) => {
     creatorInfo.innerHTML = `ID: <b>${id}</b>`;
@@ -117,7 +124,13 @@ joinBtn.onclick = async () => {
   const id = roomIdInput.value.trim();
   if (!id) return alert("Введите ID комнаты");
 
-  peer = new Peer();
+  // ИСПОЛЬЗУЕМ ТЕ ЖЕ НАСТРОЙКИ
+  peer = new Peer({
+    host: '0.peerjs.com',
+    port: 443,
+    secure: true,
+    pingInterval: 5000
+  });
 
   peer.on("open", async () => {
     peer.on("call", (call) => {
