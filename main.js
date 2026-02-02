@@ -10,6 +10,7 @@ const hangupBtn = document.getElementById("hangup");
 const roomIdInput = document.getElementById("roomId");
 const creatorInfo = document.getElementById("creatorInfo");
 const hiddenAudio = document.getElementById("hidden-audio");
+const copyIdBtn = document.getElementById("copyId");
 
 let peer, localStream, currentCall;
 let creatorMode = false;
@@ -62,6 +63,14 @@ createBtn.onclick = async () => {
     creatorInfo.innerHTML = `ID: <b>${id}</b>`;
     status.innerText = "Комната готова. Передайте ID родным.";
     warn.innerText = "Передавайте ID лично, не в открытых чатах.";
+    copyIdBtn.style.display = "block"; // Show the copy button
+    copyIdBtn.onclick = () => {
+      navigator.clipboard.writeText(id).then(() => {
+        showNotify("ID скопирован в буфер обмена!");
+      }).catch(() => {
+        showNotify("Не удалось скопировать ID.");
+      });
+    };
   });
 
   peer.on("connection", (conn) => {

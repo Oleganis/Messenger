@@ -21,7 +21,7 @@ html, body {
     border-radius: 16px;
     box-shadow: 0 6px 18px rgba(0,0,0,0.08);
     text-align: center;
-    position: relative;
+    position: relative; 
     overflow: hidden;
 }
 h2 {
@@ -92,6 +92,14 @@ button:active {
 #hangup:hover, #hangup:focus {
     background: #b91c1c;
     box-shadow: 0 6px 15px rgba(239,68,68,0.28);
+}
+#copyId {
+    background: #10b981;
+    box-shadow: 0 4px 10px rgba(16,185,129,0.18);
+}
+#copyId:hover, #copyId:focus {
+    background: #047857;
+    box-shadow: 0 6px 15px rgba(16,185,129,0.28);
 }
 #status {
     margin-top: 12px;
